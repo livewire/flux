@@ -2,7 +2,7 @@
 
 @php
 $classes = Flux::classes()
-    ->add('shrink-0 size-[1.125rem] rounded-[.3rem] flex justify-center items-center')
+    ->add('shrink-0 [:where(&)]:size-[1.125rem] rounded-[.3rem] flex justify-center items-center')
     ->add('text-sm text-zinc-700 dark:text-zinc-800')
     ->add('shadow-xs [ui-checkbox[disabled]_&]:opacity-75 [ui-checkbox[data-checked][disabled]_&]:opacity-50 [ui-checkbox[disabled]_&]:shadow-none [ui-checkbox[data-checked]_&]:shadow-none [ui-checkbox[data-indeterminate]_&]:shadow-none')
     ->add('[ui-checkbox[data-checked]:not([data-indeterminate])_&>svg:first-child]:block [ui-checkbox[data-indeterminate]_&>svg:last-child]:block')
@@ -27,6 +27,7 @@ $classes = Flux::classes()
 @endphp
 
 <div {{ $attributes->class($classes) }} data-flux-checkbox-indicator>
-    <flux:icon.check variant="micro" class="hidden text-[var(--color-accent-foreground)]" />
-    <flux:icon.minus variant="micro" class="hidden text-[var(--color-accent-foreground)]" />
+    {{-- The check and dash fill the box inside its border, 16px in 18px, so they follow the box's size. --}}
+    <flux:icon.check variant="micro" class="hidden size-full text-[var(--color-accent-foreground)]" />
+    <flux:icon.minus variant="micro" class="hidden size-full text-[var(--color-accent-foreground)]" />
 </div>

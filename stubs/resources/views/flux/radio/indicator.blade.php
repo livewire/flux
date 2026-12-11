@@ -2,7 +2,7 @@
 
 @php
 $classes = Flux::classes()
-    ->add('shrink-0 size-[1.125rem] rounded-full')
+    ->add('shrink-0 [:where(&)]:size-[1.125rem] rounded-full')
     ->add('text-sm text-zinc-700 dark:text-zinc-800')
     ->add('shadow-xs [ui-radio[disabled]_&]:opacity-75 [ui-radio[data-checked][disabled]_&]:opacity-50 [ui-radio[disabled]_&]:shadow-none [ui-radio[data-checked]_&]:shadow-none')
     ->add('flex justify-center items-center [ui-radio[data-checked]_&>div]:block')
@@ -24,5 +24,7 @@ $classes = Flux::classes()
 @endphp
 
 <div {{ $attributes->class($classes) }} data-flux-radio-indicator>
-    <div class="hidden size-2 rounded-full bg-[var(--color-accent-foreground)]"></div>
+    {{-- The dot is half the circle inside its border, 8px in 18px, rounded to whole pixels so it stays round and centered. --}}
+    {{-- The 8px size stays as the fallback for browsers without round(). --}}
+    <div class="hidden [:where(&)]:size-2 size-[calc(100%_-_2*round(25%,1px))] rounded-full bg-[var(--color-accent-foreground)]"></div>
 </div>
