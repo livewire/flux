@@ -14,7 +14,8 @@ $classes = Flux::classes()
         default => 'block',
         'bare' => '[:where(&)]:block',
         'inline' => [
-            'grid gap-x-3 gap-y-1.5',
+            // Items sit at the top of their row, so a control taller than the label doesn't push the label's text down...
+            'grid items-start gap-x-3 gap-y-1.5',
             'has-[[data-flux-label]~[data-flux-control]]:grid-cols-[1fr_auto]',
             'has-[[data-flux-control]~[data-flux-label]]:grid-cols-[auto_1fr]',
             '[&>[data-flux-control]~[data-flux-description]]:row-start-2 [&>[data-flux-control]~[data-flux-description]]:col-start-2',
