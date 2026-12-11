@@ -42,7 +42,7 @@ $classes = Flux::classes()
             'hover:bg-zinc-50 dark:hover:bg-zinc-600/75',
         ],
     })
-    ->add('disabled:opacity-75 dark:disabled:opacity-75 disabled:cursor-default disabled:pointer-events-none')
+    ->add('[&[disabled]]:opacity-75 dark:[&[disabled]]:opacity-75 [&[disabled]]:cursor-default [&[disabled]]:pointer-events-none')
     ;
 
 $iconAttributes = Flux::attributesAfter('icon:', $attributes, [
